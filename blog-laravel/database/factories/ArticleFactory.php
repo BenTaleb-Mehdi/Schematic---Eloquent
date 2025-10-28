@@ -20,7 +20,7 @@ class ArticleFactory extends Factory
     {
         $title = fake()->unique()->sentence(4);
         return [
-             'user_id' => User::inRandomOrder()->value('id') ?? 1,
+            'user_id' => User::inRandomOrder()->value('id') ?? 1,
             'title' => $title,
             'slug' => Str::slug($title),
             'excerpt' => fake()->sentence(12),

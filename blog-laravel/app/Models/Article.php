@@ -14,9 +14,12 @@ class Article extends Model
         'user_id', 'title', 'slug', 'excerpt', 'content'
     ];
 
+    public function scopeRecent($query)
+    {
+        return $query->orderBy('created_at', 'desc')->take(5);
+    }
 
-
-    public function user(){
+     public function user(){
         return $this->belongsTo(User::class);
     }
 
@@ -24,6 +27,8 @@ class Article extends Model
     public function tag(){
         return $this->belongsToMany(Tag::class);
     }
+
+
 
 
 
